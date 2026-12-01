@@ -32,7 +32,7 @@ class PlaybackCaptureAudioDeviceModule(
     /** Initializes WebRTC's audio input, but does not touch MediaProjection. */
     fun install(): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            onStatus("Audio: Unavailable — Android 10 or newer required")
+            onStatus("Unavailable — Android 10 or newer required")
             return false
         }
         return try {
@@ -40,11 +40,11 @@ class PlaybackCaptureAudioDeviceModule(
             val init = input.javaClass.getDeclaredMethod("initRecordingIfNeeded").apply { isAccessible = true }
             if (!(init.invoke(input) as? Boolean ?: false)) throw IllegalStateException("WebRTC audio input initialization failed")
             installed = true
-            onStatus("Audio: Initializing")
+            onStatus("Initializing")
             true
         } catch (t: Throwable) {
             Log.w(TAG, "WebRTC audio input initialization failed", t)
-            onStatus("Audio: Unavailable — WebRTC audio input unavailable")
+            onStatus("Unavailable — WebRTC audio input unavailable")
             false
         }
     }
@@ -64,20 +64,27 @@ class PlaybackCaptureAudioDeviceModule(
                 record.release()
                 throw IllegalStateException("Playback AudioRecord was not initialized")
             }
+            // Release the stock AudioRecord created during initRecordingIfNeeded so the mic handle is never leaked.
+            (field.get(input) as? AudioRecord)?.let { existing ->
+                if (existing !== record) {
+                    runCatching { existing.stop() }
+                    runCatching { existing.release() }
+                }
+            }
             field.set(input, record)
             playbackRecord = record
-            onStatus("Audio: Capturing device playback")
+            onStatus("Capturing device playback")
             true
         } catch (t: Throwable) {
             Log.w(TAG, "Playback capture attachment failed", t)
-            onStatus(if (t is SecurityException) "Audio: Unavailable — device audio permission denied" else "Audio: Unavailable — ${t.message ?: "projection not ready"}")
+            onStatus(if (t is SecurityException) "Unavailable — device audio permission denied" else "Unavailable — ${t.message ?: "projection not ready"}")
             false
         }
     }
 
     fun release() {
         runCatching { playbackRecord?.stop() }
-        playbackRecord?.release()
+        runCatching { playbackRecord?.release() }
         playbackRecord = null
         installed = false
         runCatching { delegate.release() }

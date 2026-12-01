@@ -2,140 +2,196 @@ package com.carcast.mirror
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import com.carcast.mirror.core.NativeCastPhase
 
 val LocalArabic = compositionLocalOf { false }
 
 private val arabicTranslations = mapOf(
+    // Navigation & branding
     "Cast" to "البث",
     "Cast screen" to "شاشة البث",
-    "Receive" to "الاستقبال",
+    "TV Browser" to "المتصفح",
     "Browser" to "المتصفح",
-    "Car" to "السيارة",
-    "Help" to "المساعدة",
+    "Receive" to "الاستقبال",
     "Settings" to "الإعدادات",
-    "Diagnostics" to "التشخيص",
-    "Confirm pairing code" to "تأكيد رمز الاقتران",
-    "Pairing code" to "رمز الاقتران",
-    "Continue" to "متابعة",
-    "Cancel" to "إلغاء",
-    "Local network access" to "الوصول إلى الشبكة المحلية",
-    "Allow local network access" to "السماح بالوصول إلى الشبكة المحلية",
-    "Nearby displays" to "الشاشات القريبة",
-    "No displays found yet" to "لم يتم العثور على شاشات بعد",
-    "Use Android System Cast" to "استخدام بث نظام Android",
-    "Browser receiver" to "مستقبل المتصفح",
-    "Start Browser Receiver" to "بدء مستقبل المتصفح",
-    "Stop Casting" to "إيقاف البث",
-    "Reconnect" to "إعادة الاتصال",
-    "Approve this TV connection" to "الموافقة على اتصال التلفاز",
-    "Approve & Start" to "موافقة وبدء",
-    "Reject" to "رفض",
-    "Open on your TV" to "افتح على التلفاز",
     "Car mode" to "وضع السيارة",
+    "Help" to "المساعدة",
     "Help & FAQ" to "المساعدة والأسئلة الشائعة",
-    "Privacy" to "الخصوصية",
-    "Privacy options" to "خيارات الخصوصية",
-    "Advertising" to "الإعلانات",
-    "Language" to "اللغة",
-    "English" to "الإنجليزية",
-    "Arabic" to "العربية",
-    "Arabic language" to "اللغة العربية",
     "Diagnostics" to "التشخيص",
-    "Connection" to "الاتصال",
-    "Video" to "الفيديو",
-    "Network" to "الشبكة",
-    "Audio" to "الصوت",
-    "Manual receiver" to "مستقبل يدوي",
-    "IP address" to "عنوان IP",
-    "Port" to "المنفذ",
-    "Start receiver" to "بدء المستقبل",
-    "Stop receiver" to "إيقاف المستقبل",
-    "Reduce lag" to "تقليل التأخير",
-    "Try lower-resolution Smooth mode to reduce processing and network load. The image may be less sharp; this applies to your next cast." to "جرّب وضع السلاسة بدقة أقل لتقليل عبء المعالجة والشبكة. قد تصبح الصورة أقل وضوحاً؛ يطبق ذلك في البث التالي.",
-    "Full screen" to "ملء الشاشة",
-    "Exit full screen" to "إنهاء ملء الشاشة",
-    "CONNECT" to "اتصال",
-    "DECLINE" to "رفض",
-    "CLEAR" to "مسح",
-    "COPY DEBUG REPORT" to "نسخ تقرير التشخيص",
-    "What will be shared" to "ما سيتم مشاركته",
-    "Share device audio" to "مشاركة صوت الجهاز",
-    "Actual stream" to "البث الفعلي",
-    "Supported paths" to "المسارات المدعومة",
-    "Why can’t I see a receiver?" to "لماذا لا أرى مستقبلاً؟",
-    "Why is audio unavailable?" to "لماذا الصوت غير متاح؟",
-    "How do I recover a failed session?" to "كيف أستعيد جلسة فاشلة؟",
-    "What does CarCast store?" to "ماذا يخزن CarCast؟",
-    "Cast screen" to "شاشة البث",
+    "Advanced diagnostics" to "التشخيص المتقدم",
+    "LOCAL" to "محلي",
+    "SECURE LOCAL CASTING" to "البث المحلي الآمن",
+    "Advertisement" to "إعلان",
+
+    // Cast screen
+    "Mirror your screen" to "اعكس شاشة هاتفك",
     "Find your display" to "ابحث عن شاشتك",
+    "Connect directly to a nearby CarCast device, Smart TV browser, or car display over Wi-Fi or hotspot." to "اتصل مباشرةً بجهاز CarCast قريب أو متصفح تلفاز ذكي أو شاشة سيارة عبر Wi-Fi أو نقطة الاتصال.",
     "Securely mirror to a nearby screen on your local network." to "اعكس الشاشة بأمان إلى شاشة قريبة على شبكتك المحلية.",
-    "PERMISSION NEEDED" to "الإذن مطلوب",
-    "CarCast needs local network access to discover and securely connect to a receiver. Screen content is not uploaded." to "يحتاج CarCast إلى الوصول للشبكة المحلية للعثور على مستقبل والاتصال به بأمان. لا يتم رفع محتوى الشاشة.",
+    "Nearby displays" to "الشاشات القريبة",
+    "SCANNING" to "جارٍ الفحص",
+    "CASTING" to "جارٍ البث",
+    "CONNECTING" to "جارٍ الاتصال",
+    "NEEDS ATTENTION" to "يتطلب الانتباه",
+    "No CarCast receivers found yet" to "لم يتم العثور على مستقبلات CarCast بعد",
+    "No displays found yet" to "لم يتم العثور على شاشات بعد",
+    "Open Receive on the target Android screen, or use Pair by Code / IP if you're on a mobile hotspot." to "افتح تبويب الاستقبال على شاشة Android المستهدفة، أو استخدم الاقتران بالرمز / IP عند استخدام نقطة اتصال الهاتف.",
     "Scan again" to "إعادة الفحص",
     "Scan for displays" to "البحث عن الشاشات",
-    "Keep this screen open while CarCast checks your local network. You can also connect by IP or use Android System Cast." to "أبقِ هذه الشاشة مفتوحة أثناء فحص CarCast لشبكتك المحلية. يمكنك أيضاً الاتصال بعنوان IP أو استخدام بث نظام Android.",
-    "SCANNING" to "جارٍ الفحص",
-    "FOUND" to "تم العثور",
-    "TV" to "تلفاز",
-    "CarCast Receiver" to "مستقبل CarCast",
-    "APPROVAL REQUIRED" to "الموافقة مطلوبة",
-    "Confirm that both screens show the same verification code:" to "تأكد من ظهور رمز التحقق نفسه على الشاشتين:",
-    "Enter this code on the sender phone when prompted." to "أدخل هذا الرمز على هاتف الإرسال عند طلبه.",
-    "Connected · " to "متصل · ",
+    "Pair by Code / IP" to "اقتران بالرمز / IP",
+    "Connect by IP or pairing link" to "اتصال بعنوان IP أو رابط الاقتران",
+    "Smart TV or Car Browser?" to "تلفاز ذكي أو متصفح سيارة؟",
+    "No app needed on the TV — stream directly to any WebRTC browser." to "لا حاجة لتثبيت تطبيق على التلفاز — ابث مباشرةً إلى أي متصفح يدعم WebRTC.",
+    "Open TV Browser Mode" to "فتح وضع متصفح التلفاز",
+    "Use Android System Cast" to "استخدام بث نظام Android",
+    "System Cast (Miracast / Chromecast)" to "بث النظام (Miracast / Chromecast)",
+    "Smooth low-latency mode" to "وضع السلاسة وتقليل التأخير",
+    "Reduce lag" to "تقليل التأخير",
+    "Prioritizes 30 FPS responsiveness over maximum sharpness on busy Wi-Fi or car hotspots." to "يمنح الأولوية لسلاسة 30 إطاراً/ثانية وتقليل التأخير على شبكات Wi-Fi المزدحمة أو نقطة الاتصال.",
+    "CarCast Receiver · Available on local network" to "مستقبل كاركاست · متاح على الشبكة المحلية",
+    "MEDIA ONLY — not full-screen mirroring" to "وسائط فقط — لا يدعم عكس الشاشة بالكامل",
+    "Secure approval required on receiver" to "يتطلب موافقة آمنة على المستقبل",
+    "Tap to pair" to "اضغط للاقتران",
+    "Stop casting" to "إيقاف البث",
+    "Dismiss" to "إغلاق",
+    "Cancel" to "إلغاء",
+    "Continue" to "متابعة",
+    "Start casting" to "بدء البث",
+
+    // Pairing & Manual Connect dialogs
+    "Confirm pairing code" to "تأكيد رمز الاقتران",
+    "Enter the temporary six-digit code shown on the receiver." to "أدخل الرمز المؤقت المكوّن من ستة أرقام الظاهر على المستقبل.",
+    "Pairing code" to "رمز الاقتران",
+    "Pair by Code, Link, or IP" to "اقتران بالرمز أو الرابط أو IP",
+    "Manual receiver" to "مستقبل يدوي",
+    "Paste a carcast://pair link from a QR scan, or enter the receiver IP, port, and 6-digit code shown on the Receive screen." to "الصق رابط carcast://pair من مسح رمز QR، أو أدخل عنوان IP والمنفذ والرمز المكوّن من 6 أرقام الظاهر في شاشة الاستقبال.",
+    "Pairing link (optional)" to "رابط الاقتران (اختياري)",
+    "IP address" to "عنوان IP",
+    "Port" to "المنفذ",
+    "Invalid IP address or port" to "عنوان IP أو المنفذ غير صالح",
+
+    // TV Browser screen
+    "Browser receiver" to "مستقبل المتصفح",
+    "Stream to any Smart TV, laptop, or head-unit browser on the same Wi-Fi or hotspot." to "ابث إلى أي تلفاز ذكي أو كمبيوتر أو متصفح شاشة سيارة على شبكة Wi-Fi أو نقطة الاتصال نفسها.",
+    "How it works" to "طريقة العمل",
+    "Start the local browser receiver below." to "ابدأ مستقبل المتصفح المحلي أدناه.",
+    "Scan the QR code or type the short http:// address on your TV." to "امسح رمز QR أو اكتب عنوان http:// القصير على التلفاز.",
+    "Tap Approve & Start on this phone to share your screen." to "اضغط موافقة وبدء على هذا الهاتف لمشاركة شاشتك.",
+    "Ready when you are" to "جاهز عندما تكون مستعداً",
+    "Start Browser Receiver" to "بدء مستقبل المتصفح",
     "STARTING" to "جارٍ البدء",
     "Starting Browser Receiver…" to "جارٍ بدء مستقبل المتصفح…",
     "Starting…" to "جارٍ البدء…",
-    "NEEDS ATTENTION" to "يتطلب الانتباه",
-    "FAILED" to "فشل",
-    "حاول الضغط على بدء المستقبل مرة أخرى." to "حاول الضغط على بدء المستقبل مرة أخرى.",
-    "ACTION REQUIRED" to "إجراء مطلوب",
-    "Browser session" to "جلسة المتصفح",
-    "Quality: " to "الجودة: ",
-    "Waiting for browser" to "بانتظار المتصفح",
-    "Send supported phone audio to the receiver." to "إرسال صوت الهاتف المدعوم إلى المستقبل.",
-    "Stop Receiver" to "إيقاف المستقبل",
-    "COMPATIBILITY NOTE" to "ملاحظة التوافق",
-    "Browser receiver debug" to "تشخيص مستقبل المتصفح",
-    "Last successful stage" to "آخر مرحلة ناجحة",
-    "Last error stage" to "آخر مرحلة بها خطأ",
-    "Exception" to "الاستثناء",
-    "Message" to "الرسالة",
-    "Unavailable" to "غير متاح",
-    "None" to "لا يوجد",
-    "LOCAL" to "محلي",
-    "SECURE LOCAL CASTING" to "البث المحلي الآمن",
-    "CarCast Debug Report" to "تقرير تشخيص CarCast",
-    "Enter the temporary six-digit code shown on the receiver." to "أدخل الرمز المؤقت المكوّن من ستة أرقام الظاهر على المستقبل.",
-
-    "CarCast needs local network access to discover and securely connect to a receiver. Screen content is not uploaded." to "يحتاج كاركاست إلى الوصول للشبكة المحلية للعثور على مستقبل والاتصال به بأمان. لا يتم رفع محتوى الشاشة.",
-    "Keep this screen open while CarCast checks your local network. You can also connect by IP or use Android System Cast." to "أبقِ هذه الشاشة مفتوحة أثناء فحص كاركاست لشبكتك المحلية. يمكنك أيضاً الاتصال بعنوان IP أو استخدام بث نظام Android.",
-    "CarCast Receiver · Available on local network" to "مستقبل كاركاست · متاح على الشبكة المحلية",
-    "MEDIA ONLY — not full-screen mirroring" to "وسائط فقط — لا يدعم عكس الشاشة بالكامل",
-    "Secure approval required on receiver" to "تتطلب الموافقة الآمنة على المستقبل",
-    "Keep the phone and receiver on the same Wi-Fi network. Start the receiver first, then scan again. VPNs, guest Wi-Fi isolation, and captive portals can block local discovery." to "أبقِ الهاتف والمستقبل على شبكة Wi-Fi نفسها. ابدأ المستقبل أولاً ثم أعد الفحص. قد تمنع شبكات VPN أو عزل شبكة الضيوف أو صفحات تسجيل الدخول اكتشاف الأجهزة محلياً.",
-    "Android playback capture supports eligible media and game audio only. Protected content, DRM-restricted apps, microphone input, and some manufacturer audio paths cannot be captured. Turn off Share device audio to continue video-only." to "يدعم التقاط التشغيل في Android الوسائط المؤهلة وصوت الألعاب فقط. لا يمكن التقاط المحتوى المحمي أو التطبيقات المقيدة بـ DRM أو إدخال الميكروفون أو بعض مسارات الصوت الخاصة بالشركات المصنّعة. عطّل مشاركة صوت الجهاز للمتابعة بالفيديو فقط.",
-    "Stop the receiver, close the TV browser tab, reopen the displayed local URL, and start a new session. Each screen-share approval is single-use by Android design." to "أوقف المستقبل، وأغلق علامة تبويب المتصفح على التلفاز، ثم افتح الرابط المحلي الظاهر وابدأ جلسة جديدة. كل موافقة على مشاركة الشاشة تُستخدم مرة واحدة وفق تصميم Android.",
-    "CarCast has no account, cloud relay, advertising SDK, or analytics service. Session diagnostics stay in app-private storage until you clear them; media stays on the local connection." to "لا يملك كاركاست حساباً أو مرحّلاً سحابياً أو خدمة تحليلات. تبقى تشخيصات الجلسة في مساحة التطبيق الخاصة حتى تمسحها، وتبقى الوسائط على الاتصال المحلي.",
-    "The TV browser is ready. Approve now to start screen sharing immediately." to "متصفح التلفاز جاهز. وافق الآن لبدء مشاركة الشاشة فوراً.",
-    "When you approve, CarCast captures your device screen and, if enabled, supported playback audio. It sends the stream only over the encrypted local connection to the receiver you approve; it is not uploaded or stored by CarCast." to "عند الموافقة، يلتقط كاركاست شاشة جهازك، وإذا فعّلت ذلك يلتقط صوت التشغيل المدعوم. يرسل البث عبر الاتصال المحلي المشفّر فقط إلى المستقبل الذي وافقت عليه، ولا يتم رفعه أو تخزينه بواسطة كاركاست.",
-    "Factory Android Auto displays are not generic screen receivers. CarCast cannot bypass Android Auto or inject arbitrary phone pixels into a vehicle factory display." to "شاشات Android Auto المثبتة من المصنع ليست مستقبلات عامة للشاشة. لا يستطيع كاركاست تجاوز Android Auto أو إدخال محتوى شاشة الهاتف إلى شاشة المركبة الأصلية.",
-    "Android-powered head unit with CarCast Receiver installed directly." to "وحدة تشغيل تعمل بنظام Android ومثبت عليها مستقبل كاركاست مباشرةً.",
-    "Android Automotive OS only through an eligible, reviewed parked-app category." to "نظام Android Automotive OS فقط من خلال فئة تطبيقات متوقفة مؤهلة وخاضعة للمراجعة.",
-    "External Miracast or receiver hardware using Android\'s public system handoff." to "جهاز Miracast خارجي أو عتاد استقبال يستخدم آلية النقل العامة في Android.",
-    "Review or change the advertising privacy choices provided by Google\'s consent platform." to "راجع أو غيّر خيارات خصوصية الإعلانات التي توفرها منصة موافقة Google.",
-    "Advertising privacy options are not currently required for this device or region." to "خيارات خصوصية الإعلانات غير مطلوبة حالياً لهذا الجهاز أو المنطقة.",
-    "Limited banner ads may appear only on idle device screens. Ads are disabled during casting, receiver mode, approvals, and permission flows." to "قد تظهر إعلانات شريطية محدودة على شاشات الجهاز غير النشطة فقط. تُعطّل الإعلانات أثناء البث ووضع الاستقبال والموافقات وطلبات الأذونات.",
-    "Ads are unavailable or not configured. Casting does not depend on advertising." to "الإعلانات غير متاحة أو غير مهيأة. لا يعتمد البث على الإعلانات.",
-    "Previous CarCast session crashed." to "تعطلت جلسة كاركاست السابقة.",
     "Couldn’t connect" to "تعذر الاتصال",
     "Connection lost" to "انقطع الاتصال",
     "Try reconnecting to the TV browser." to "حاول إعادة الاتصال بمتصفح التلفاز.",
-    "Starting…" to "جارٍ البدء…",
+    "Reconnect" to "إعادة الاتصال",
+    "Stop Casting" to "إيقاف البث",
+    "Stop Receiver" to "إيقاف المستقبل",
+    "ACTION REQUIRED" to "إجراء مطلوب",
+    "Approve this TV connection" to "الموافقة على اتصال التلفاز",
+    "The TV browser is ready. Approve now to start screen sharing immediately." to "متصفح التلفاز جاهز. وافق الآن لبدء مشاركة الشاشة فوراً.",
+    "Approve & Start" to "موافقة وبدء",
+    "Reject" to "رفض",
+    "Browser session" to "جلسة المتصفح",
+    "WAITING FOR BROWSER" to "بانتظار المتصفح",
+    "APPROVAL REQUIRED" to "الموافقة مطلوبة",
+    "NEGOTIATING" to "جارٍ التفاوض",
+    "CONNECTED" to "متصل",
+    "Open on your TV" to "افتح على التلفاز",
+    "Copy URL" to "نسخ الرابط",
+    "Copied" to "تم النسخ",
     "Browser receiver QR" to "رمز QR لمستقبل المتصفح",
+    "Stream quality" to "جودة البث",
+    "Auto" to "تلقائي",
+    "Smooth" to "سلس",
+    "HD" to "عالي الدقة",
+    "Full HD" to "دقة كاملة",
+    "High Quality" to "جودة عالية",
+    "Browser" to "المتصفح",
+    "LAN address" to "عنوان الشبكة المحلية",
+    "Waiting for browser" to "بانتظار المتصفح",
+    "Actual stream" to "البث الفعلي",
+    "Resolution" to "الدقة",
+    "Frame rate" to "معدل الإطارات",
+    "Bitrate" to "معدل البت",
+    "Share device audio" to "مشاركة صوت الجهاز",
+    "Send supported phone playback audio over WebRTC." to "إرسال صوت تشغيل الهاتف المدعوم عبر WebRTC.",
+    "Send supported phone audio to the receiver." to "إرسال صوت الهاتف المدعوم إلى المستقبل.",
+    "What will be shared" to "ما سيتم مشاركته",
+    "When you approve, CarCast captures your device screen and, if enabled, supported playback audio. It sends the stream only over the encrypted local connection to the receiver you approve; it is not uploaded or stored by CarCast." to "عند الموافقة، يلتقط كاركاست شاشة جهازك، وإذا فعّلت ذلك يلتقط صوت التشغيل المدعوم. يرسل البث عبر الاتصال المحلي المشفّر فقط إلى المستقبل الذي وافقت عليه، ولا يتم رفعه أو تخزينه بواسطة كاركاست.",
+
+    // Receive screen & Car HUD
+    "Ready to receive from a nearby CarCast phone." to "جاهز للاستقبال من هاتف CarCast قريب.",
+    "Turn this screen into a wireless display for another Android phone." to "حوّل هذه الشاشة إلى شاشة عرض لاسلكية لهاتف Android آخر.",
+    "Rename" to "تسمية",
+    "Rename receiver" to "تغيير اسم المستقبل",
+    "Receiver name" to "اسم المستقبل",
+    "Shown to nearby phones when discovering displays." to "يظهر للهواتف القريبة عند البحث عن الشاشات.",
+    "Save" to "حفظ",
+    "Confirm that both screens show the same verification code:" to "تأكد من ظهور رمز التحقق نفسه على الشاشتين:",
+    "CONNECT" to "اتصال",
+    "DECLINE" to "رفض",
+    "CarCast Receiver" to "مستقبل CarCast",
+    "Could not start receiver" to "تعذر بدء المستقبل",
+    "Tap Start receiver to try again." to "حاول الضغط على بدء المستقبل مرة أخرى.",
+    "Keep this screen open — screen sleep is disabled automatically while active." to "أبقِ هذه الشاشة مفتوحة — يتم منع انطفاء الشاشة تلقائياً أثناء التشغيل.",
+    "Same Wi-Fi or mobile hotspot" to "نفس شبكة Wi-Fi أو نقطة الاتصال",
+    "Enter this 6-digit code on the sender phone, or scan the QR code to pair on a hotspot." to "أدخل هذا الرمز المكوّن من 6 أرقام على هاتف الإرسال، أو امسح رمز QR للاقتران عبر نقطة الاتصال.",
+    "Direct IP & port" to "عنوان IP والمنفذ المباشر",
+    "Auto full screen on connect" to "ملء الشاشة تلقائياً عند الاتصال",
+    "Ideal for car head units, tablets, and Android TV." to "مثالي لشاشات السيارات والأجهزة اللوحية وAndroid TV.",
+    "Start receiver" to "بدء المستقبل",
+    "Stop receiver" to "إيقاف المستقبل",
+    "Full screen" to "ملء الشاشة",
+    "Exit full screen" to "إنهاء ملء الشاشة",
+    "Fit screen" to "ملاءمة الشاشة",
+    "Fill screen" to "ملء الحواف",
+    "Mute" to "كتم الصوت",
+    "Unmute" to "تشغيل الصوت",
+    "Disconnect" to "قطع الاتصال",
+    "Waiting for incoming video…" to "بانتظار إشارة الفيديو…",
+
+    // Settings, Car compatibility, Help & Privacy
+    "Customize receiver name, language, privacy, and diagnostics." to "خصّص اسم المستقبل واللغة والخصوصية والتشخيص.",
+    "Receiver identity" to "هوية المستقبل",
+    "Language" to "اللغة",
+    "Choose app interface language" to "اختر لغة واجهة التطبيق",
+    "English" to "الإنجليزية",
+    "Arabic" to "العربية",
+    "Car & display compatibility" to "توافق السيارة والشاشات",
+    "Understand which in-vehicle paths CarCast supports." to "تعرّف على طرق الاستخدام التي يدعمها CarCast داخل المركبة.",
+    "COMPATIBILITY NOTE" to "ملاحظة التوافق",
+    "Factory Android Auto displays are not generic screen receivers. CarCast cannot bypass Android Auto or inject arbitrary phone pixels into a vehicle factory display." to "شاشات Android Auto المثبتة من المصنع ليست مستقبلات عامة للشاشة. لا يستطيع كاركاست تجاوز Android Auto أو إدخال محتوى شاشة الهاتف إلى شاشة المركبة الأصلية.",
+    "Supported paths" to "المسارات المدعومة",
+    "Android-powered head unit or AI Box with CarCast Mirror installed in Receive mode." to "شاشة سيارة بنظام Android أو جهاز AI Box مثبت عليه CarCast Mirror في وضع الاستقبال.",
+    "Smart TV or infotainment browser using zero-install TV Browser Mode." to "تلفاز ذكي أو متصفح شاشة سيارة باستخدام وضع متصفح التلفاز بدون تثبيت.",
+    "External Miracast or Google Cast hardware via System Cast handoff." to "جهاز Miracast أو Google Cast خارجي عبر أداة بث النظام في Android.",
+    "Why can’t I see a receiver?" to "لماذا لا أرى مستقبلاً؟",
+    "Keep the phone and receiver on the same Wi-Fi or mobile hotspot. If Wi-Fi isolation blocks discovery, scan the QR code on the Receive screen or tap Pair by Code / IP." to "أبقِ الهاتف والمستقبل على شبكة Wi-Fi أو نقطة الاتصال نفسها. إذا منع عزل الشبكة الاكتشاف التلقائي، امسح رمز QR في شاشة الاستقبال أو اضغط اقتران بالرمز / IP.",
+    "Why is audio unavailable?" to "لماذا الصوت غير متاح؟",
+    "Android playback capture supports eligible media and game audio on Android 10+. DRM-protected apps, calls, and microphone input are never captured. Turn off Share device audio for video-only." to "يدعم التقاط التشغيل في Android 10+ صوت الوسائط والألعاب المؤهلة فقط. لا يتم التقاط المحتوى المحمي بـ DRM أو المكالمات أو الميكروفون. عطّل مشاركة الصوت للبث بالفيديو فقط.",
+    "How do I recover a failed session?" to "كيف أستعيد جلسة فاشلة؟",
+    "Tap Stop or Reconnect, refresh the TV browser if needed, and approve the new session. Android requires a fresh screen-share approval for each session." to "اضغط إيقاف أو إعادة الاتصال، وحدّث متصفح التلفاز عند الحاجة، ثم وافق على الجلسة الجديدة. يتطلب Android موافقة جديدة لكل جلسة مشاركة شاشة.",
+    "What data does CarCast handle?" to "ما البيانات التي يتعامل معها CarCast؟",
+    "CarCast requires no account and operates no cloud media relay. Screen and audio streams stay encrypted on your local network. Idle device screens may show a Google Mobile Ads banner governed by regional consent; technical diagnostics stay in app-private storage until you tap Clear." to "لا يتطلب كاركاست حساباً ولا يشغّل مرحّلاً سحابياً للوسائط. يبقى بث الشاشة والصوت مشفّراً على شبكتك المحلية. قد تعرض الشاشات غير النشطة إعلاناً شريطياً من Google Mobile Ads وفق خيارات الموافقة الإقليمية، وتبقى بيانات التشخيص محلياً حتى تضغط مسح.",
+    "Privacy & advertising" to "الخصوصية والإعلانات",
+    "Privacy" to "الخصوصية",
+    "Privacy policy" to "سياسة الخصوصية",
+    "Open privacy policy" to "فتح سياسة الخصوصية",
+    "Privacy options" to "خيارات الخصوصية",
+    "Review or change the advertising privacy choices provided by Google's consent platform." to "راجع أو غيّر خيارات خصوصية الإعلانات التي توفرها منصة موافقة Google.",
+    "Advertising privacy options are not currently required for this device or region." to "خيارات خصوصية الإعلانات غير مطلوبة حالياً لهذا الجهاز أو المنطقة.",
+    "Limited banner ads may appear only on idle device screens. Ads are disabled during casting, receiver mode, approvals, and permission flows." to "قد تظهر إعلانات شريطية محدودة على شاشات الجهاز غير النشطة فقط. تُعطّل الإعلانات أثناء البث ووضع الاستقبال والموافقات وطلبات الأذونات.",
+    "Ads are unavailable or not configured. Casting does not depend on advertising." to "الإعلانات غير متاحة أو غير مهيأة. لا يعتمد البث على الإعلانات.",
+
+    // Diagnostics
+    "Session health, receiver stats, and local debug report." to "حالة الجلسة وإحصاءات الاستقبال وتقرير التشخيص المحلي.",
     "Connection" to "الاتصال",
     "Video" to "الفيديو",
     "Network" to "الشبكة",
     "Audio" to "الصوت",
+    "Native receiver" to "المستقبل المباشر",
     "Protocol" to "البروتوكول",
     "State" to "الحالة",
     "Receiver" to "المستقبل",
@@ -145,7 +201,6 @@ private val arabicTranslations = mapOf(
     "FPS" to "الإطارات/ثانية",
     "Encoded FPS" to "الإطارات المشفّرة/ثانية",
     "Quality limitation" to "قيد الجودة",
-    "Bitrate" to "معدل البت",
     "Bytes/sec" to "بايت/ثانية",
     "Frames sent" to "الإطارات المرسلة",
     "ICE state" to "حالة ICE",
@@ -162,31 +217,85 @@ private val arabicTranslations = mapOf(
     "Audio channels" to "قنوات الصوت",
     "Audio bytes sent" to "بايتات الصوت المرسلة",
     "Audio packets sent" to "حزم الصوت المرسلة",
-    "Browser UA" to "تعريف المتصفح",
-    "LAN address" to "عنوان الشبكة المحلية",
+    "Discovery state" to "حالة الاكتشاف",
+    "Signaling state" to "حالة الإشارات",
+    "WebRTC state" to "حالة WebRTC",
+    "Last disconnect" to "آخر سبب انقطاع",
+    "Browser receiver debug" to "تشخيص مستقبل المتصفح",
     "Last successful stage" to "آخر مرحلة ناجحة",
     "Last error stage" to "آخر مرحلة بها خطأ",
     "Exception" to "الاستثناء",
     "Message" to "الرسالة",
+    "Previous CarCast session crashed." to "تعطلت جلسة كاركاست السابقة.",
+    "COPY DEBUG REPORT" to "نسخ تقرير التشخيص",
+    "REPORT COPIED" to "تم نسخ التقرير",
+    "CLEAR" to "مسح",
+    "CLEARED" to "تم المسح",
     "Missing" to "مفقود",
     "None reported" to "لم يتم الإبلاغ عن شيء",
     "None" to "لا يوجد",
-    "Unavailable" to "غير متاح",
-    "Waiting for browser" to "بانتظار المتصفح",
-    "Ready to receive from a nearby CarCast phone." to "جاهز للاستقبال من هاتف CarCast قريب.",
-    "Stream to a TV or computer browser over your local network." to "بث إلى تلفاز أو متصفح كمبيوتر عبر شبكتك المحلية.",
-    "Understand which in-vehicle paths CarCast supports." to "تعرّف على طرق الاستخدام التي يدعمها CarCast داخل المركبة.",
-    "Private, local casting with clear recovery steps." to "بث محلي وخاص مع خطوات واضحة للاستعادة.",
-    "Manage privacy choices without changing your casting setup." to "إدارة خيارات الخصوصية دون تغيير إعدادات البث.",
-    "Session health and browser receiver troubleshooting." to "حالة الجلسة واستكشاف أخطاء مستقبل المتصفح وإصلاحها.",
-    "Auto" to "تلقائي",
-    "Smooth" to "سلس",
-    "High Quality" to "جودة عالية",
-    "Same Wi-Fi required" to "يجب استخدام شبكة Wi-Fi نفسها",
-    "Keep this screen open and select this receiver from the sender phone." to "أبقِ هذه الشاشة مفتوحة واختر هذا المستقبل من هاتف الإرسال.",
-    "Start a temporary local receiver page with WebRTC signaling." to "ابدأ صفحة استقبال محلية مؤقتة مع إشارات WebRTC.",
-    "Ready when you are" to "جاهز عندما تكون مستعداً"
+    "Unavailable" to "غير متاح"
 )
 
 @Composable
 fun A(text: String): String = if (LocalArabic.current) arabicTranslations[text] ?: text else text
+
+@Composable
+fun formatFoundBadge(count: Int): String =
+    if (LocalArabic.current) "$count متاح" else "$count READY"
+
+@Composable
+fun formatWantsToCast(sender: String): String =
+    if (LocalArabic.current) "يريد $sender بدء البث" else "$sender wants to cast"
+
+@Composable
+fun formatNativeCastTitle(phase: NativeCastPhase, receiverName: String?, cancelled: Boolean): String {
+    val target = receiverName ?: if (LocalArabic.current) "المستقبل" else "receiver"
+    return if (LocalArabic.current) {
+        when {
+            cancelled -> "تم إلغاء مشاركة الشاشة"
+            phase == NativeCastPhase.FAILED -> "تعذر بدء البث"
+            phase == NativeCastPhase.CONNECTED -> "جارٍ البث إلى $target"
+            else -> "جارٍ الاتصال بـ $target"
+        }
+    } else {
+        when {
+            cancelled -> "Screen sharing cancelled"
+            phase == NativeCastPhase.FAILED -> "Couldn’t start casting"
+            phase == NativeCastPhase.CONNECTED -> "Casting to $target"
+            else -> "Connecting to $target"
+        }
+    }
+}
+
+@Composable
+fun translateReceiverStatus(status: String): String {
+    if (!LocalArabic.current) return status
+    return when (status) {
+        "Stopped" -> "متوقف"
+        "Starting" -> "جارٍ البدء"
+        "Ready to receive" -> "جاهز للاستقبال"
+        "Approval required" -> "بانتظار الموافقة"
+        "Connecting" -> "جارٍ الاتصال"
+        "Connected" -> "متصل"
+        "Failed" -> "فشل"
+        else -> arabicTranslations[status] ?: status
+    }
+}
+
+@Composable
+fun translateAudioStatus(rawStatus: String): String {
+    val cleaned = rawStatus.removePrefix("Audio:").trim()
+    if (!LocalArabic.current) return cleaned
+    return when {
+        cleaned.equals("Waiting for permission", true) -> "بانتظار الإذن"
+        cleaned.equals("Initializing", true) -> "جارٍ التهيئة"
+        cleaned.equals("Capturing device playback", true) || cleaned.contains("WebRTC track connected", true) -> "يلتقط صوت تشغيل الجهاز"
+        cleaned.contains("Disabled", true) -> "معطّل — فيديو فقط"
+        cleaned.contains("Restart session", true) -> "أعد بدء الجلسة لتفعيل الصوت"
+        cleaned.contains("permission denied", true) -> "غير متاح — تم رفض الإذن (فيديو فقط)"
+        cleaned.contains("Android 10", true) -> "غير متاح — يتطلب Android 10 أو أحدث"
+        cleaned.startsWith("Unavailable", true) -> "غير متاح — فيديو فقط"
+        else -> cleaned
+    }
+}

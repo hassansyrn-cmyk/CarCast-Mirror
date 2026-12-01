@@ -34,7 +34,7 @@ class PlaybackCaptureAudioSource(
             record.release()
             error("AudioPlaybackCapture AudioRecord was not initialized")
         }
-        onStatus("Audio: Capturing device playback")
+        onStatus("Capturing device playback")
         return record
     }
 }

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
+import androidx.core.content.IntentCompat
 import com.carcast.mirror.core.*
 import org.json.JSONObject
 import org.webrtc.PeerConnection
@@ -36,7 +37,7 @@ class NativeWebRtcSenderService : Service() {
                 stopSelf(startId)
                 return START_NOT_STICKY
             }
-            val data = intent?.getParcelableExtra<Intent>(EXTRA_PROJECTION_DATA) ?: run {
+            val data = intent?.let { IntentCompat.getParcelableExtra(it, EXTRA_PROJECTION_DATA, Intent::class.java) } ?: run {
                 running.set(false)
                 AppState.nativeCast { it.copy(phase = NativeCastPhase.FAILED, message = "Screen-sharing permission data was missing.") }
                 stopSelf(startId)

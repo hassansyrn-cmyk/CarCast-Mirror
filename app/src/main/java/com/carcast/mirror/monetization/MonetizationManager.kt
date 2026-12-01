@@ -26,7 +26,6 @@ object MonetizationManager {
     val ui: StateFlow<MonetizationUiState> = _ui.asStateFlow()
 
     private var consentInformation: ConsentInformation? = null
-    private var activity: Activity? = null
     private var initialized = false
     private var adsInitialized = false
 
@@ -36,8 +35,8 @@ object MonetizationManager {
     fun initialize(host: Activity) {
         if (initialized) return
         initialized = true
-        activity = host
-        consentInformation = UserMessagingPlatform.getConsentInformation(host)
+        val appContext = host.applicationContext
+        consentInformation = UserMessagingPlatform.getConsentInformation(appContext)
         val parameters = ConsentRequestParameters.Builder().build()
         consentInformation?.requestConsentInfoUpdate(
             host,
@@ -46,24 +45,28 @@ object MonetizationManager {
                 updatePrivacyOptionsState()
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(host) {
                     updatePrivacyOptionsState()
-                    finishConsent(host)
+                    finishConsent(appContext)
                 }
             },
-            { error ->
+            {
                 updatePrivacyOptionsState()
                 _ui.value = _ui.value.copy(message = "Advertising consent unavailable; casting remains available")
-                finishConsent(host)
+                finishConsent(appContext)
             }
         )
     }
 
-    private fun finishConsent(host: Activity) {
+    private fun finishConsent(appContext: android.content.Context) {
         val consent = consentInformation ?: return
         val canRequest = consent.canRequestAds()
-        _ui.value = _ui.value.copy(consentReady = true, adsReady = canRequest && BuildConfig.ADS_CONFIGURED, message = if (canRequest) null else "Ads are unavailable")
+        _ui.value = _ui.value.copy(
+            consentReady = true,
+            adsReady = canRequest && BuildConfig.ADS_CONFIGURED,
+            message = if (canRequest) null else "Ads are unavailable"
+        )
         if (canRequest && BuildConfig.ADS_CONFIGURED && !adsInitialized) {
             adsInitialized = true
-            MobileAds.initialize(host) {}
+            MobileAds.initialize(appContext) {}
         }
     }
 
